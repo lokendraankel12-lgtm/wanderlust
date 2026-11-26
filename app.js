@@ -95,6 +95,9 @@ app.all(/(.*)/, (req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    return next(err);
+  }
   let { status = 500, message = "semething went wrong!" } = err;
   res.status(status).render("error.ejs", { message });
 });
